@@ -1,0 +1,7 @@
+{
+  "appId": "com.hibr.writer",
+  "appName": "حبر",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#1a1410", "allowMixedContent": false }
+}
