@@ -8,7 +8,7 @@ for(const [pkg,ws] of Object.entries(specs)){
  const dst=path.join(out,pkg);fs.mkdirSync(path.join(dst,'files'),{recursive:true});
  for(const w of ws){const f=path.join(src,w+'.css');if(!fs.existsSync(f)){console.log('no css',pkg,w);continue}
   fs.copyFileSync(f,path.join(dst,w+'.css'));css+=`@import url('${pkg}/${w}.css');\n`;n++}
- for(const f of fs.readdirSync(path.join(src,'files'))){if(/\.woff2$/.test(f)&&/-(arabic|latin|latin-ext)-/.test(f))fs.copyFileSync(path.join(src,'files',f),path.join(dst,'files',f))}}
+ for(const f of fs.readdirSync(path.join(src,'files'))){if(/\.woff2$/.test(f)&&/-(arabic|latin)-/.test(f))fs.copyFileSync(path.join(src,'files',f),path.join(dst,'files',f))}}
 if(n){fs.writeFileSync(path.join(out,'fonts.css'),css);
  let h=fs.readFileSync('www/index.html','utf8');h=h.replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/,'<link rel="stylesheet" href="fonts/fonts.css">');
  fs.writeFileSync('www/index.html',h);console.log('fonts bundled:',n)}else console.log('fonts not bundled; Google Fonts link kept')

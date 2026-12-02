@@ -35,6 +35,17 @@ jobs:
           ls android/app/src/main/assets/public
 
 
+      - name: Tune Android project (tablet, keyboard, version)
+        continue-on-error: true
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q 'windowSoftInputMode' "$M" || sed -i 's/android:launchMode="singleTask"/android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"/' "$M"
+          sed -i 's/minSdkVersion = 22/minSdkVersion = 24/' android/variables.gradle || true
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"6.${{ github.run_number }}\"/" android/app/build.gradle || true
+          grep -n 'versionCode\|versionName' android/app/build.gradle || true
+          grep -n 'minSdkVersion\|targetSdkVersion' android/variables.gradle || true
+          grep -n 'windowSoftInputMode' "$M" || true
+
       - name: App icon and splash
         continue-on-error: true
         run: |
@@ -52,6 +63,16 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
           cp app/build/outputs/apk/debug/app-debug.apk ../hibr.apk
+
+      - name: Verify the APK (zip integrity + signature)
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BT"
+          ls -l hibr.apk
+          unzip -tq hibr.apk
+          "$BT/apksigner" verify --verbose --print-certs hibr.apk
+          "$BT/aapt2" dump badging hibr.apk | grep -E "^package|sdkVersion|targetSdkVersion|native-code|application-label:" || true
+          sha256sum hibr.apk | tee hibr.apk.sha256
 
       - name: Upload build reports (only if the build failed)
         if: failure()
@@ -71,4 +92,7 @@ jobs:
         with:
           tag_name: build-${{ github.run_number }}
           name: "حبر – نسخة ${{ github.run_number }}"
-          files: hibr.apk
+          body: "حمّل hibr.apk مباشرة من هذه الصفحة (وليس ملف Artifacts المضغوط). تحقق من البصمة بالملف hibr.apk.sha256"
+          files: |
+            hibr.apk
+            hibr.apk.sha256
