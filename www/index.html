@@ -655,6 +655,72 @@ body.nomo #setn.an button,body.nomo #setn.an hr,body.nomo #set.show .sprof>*,bod
 .rrt{display:flex;gap:2px}.rrt>button:first-child{flex:1;display:flex;gap:8px;align-items:center;text-align:start}.rrt i{width:14px;height:14px;border-radius:3px;display:inline-block}.lyr{display:flex;gap:10px;padding:8px 6px;align-items:center}
 .mi-k{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9em}.chip.sel{background:var(--accent);color:var(--bg)}
 .pcx{width:auto!important;border-radius:99px!important;padding:0 10px!important;background:var(--ui)!important}
+
+/* ===== v11 css: map experience ===== */
+@property --rf{syntax:'<color>';inherits:true;initial-value:#8b7e66}
+@property --rs{syntax:'<color>';inherits:true;initial-value:#1b1510}
+.mview{transition:--rf .6s ease,--rs .6s ease,background-color .6s ease}
+.mcanvas [data-rg="1"]{transition:opacity .3s ease}
+.mcanvas [data-rg="1"][style*="fill"],.mcanvas [data-rg="1"][style*="fill"] *{transition:opacity .3s ease,fill .45s ease}
+.mview.hasSel .mcanvas [data-rg="1"]:not(.sel){opacity:.72}
+@keyframes selPulse{50%{stroke-opacity:.35}}
+.mcanvas .sel,.mcanvas g.sel .r{animation:selPulse 2s ease-in-out infinite}
+@media (hover:none),(pointer:coarse){.mcanvas [data-rg="1"]:hover{filter:none}}
+/* bottom sheet */
+.minfo{align-content:start;grid-auto-rows:max-content;z-index:6;max-height:none!important;border-radius:18px 18px 0 0;overscroll-behavior:contain;transition:height .3s cubic-bezier(.2,.8,.2,1);animation:shUp .32s cubic-bezier(.2,.8,.2,1)}
+.minfo.lv-p{height:100px;overflow:hidden}.minfo.lv-h{height:52%}.minfo.lv-f{height:92%}
+.minfo.out{animation:shDown .2s ease forwards}
+@keyframes shUp{from{transform:translateY(100%)}to{transform:none}}@keyframes shDown{to{transform:translateY(100%)}}
+.sh-hd{display:flex;justify-content:center;padding:7px 0 3px;margin:-2px -14px 0;cursor:grab;touch-action:none}.sh-hd i{width:44px;height:5px;border-radius:9px;background:var(--line);display:block}
+.mi-sub{font-size:.82em;opacity:.7;margin-top:-4px;touch-action:none;cursor:grab}
+.minfo.lv-p>:not(.sh-hd):not(.mi-h):not(.mi-sub){display:none}
+/* pins */
+.pin{transform:translate(-50%,-17px) scale(var(--inv,1));transform-origin:50% 17px;transition:opacity .25s ease}
+.pin i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:19px;line-height:1;background:var(--pc,var(--accent));border:2px solid #fff;box-shadow:0 3px 8px #0008;filter:none}
+.pin span{margin-top:3px}
+.pin.hid{opacity:0;pointer-events:none}
+.pin .cnt{display:none;position:absolute;top:-8px;left:50%;margin-left:8px;min-width:21px;height:21px;border-radius:11px;background:#fff;color:#111;font:700 12px/21px system-ui,sans-serif;text-align:center;box-shadow:0 2px 5px #0009;padding:0 5px;pointer-events:none}
+.pin[data-cn] .cnt{display:block}.pin[data-cn] span{display:none}
+.pin-in .pin i{animation:pinPop .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:var(--d,0s)}
+@keyframes pinPop{from{transform:translateY(-16px) scale(.15);opacity:0}}
+.pin.cap::before{content:'';position:absolute;top:0;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;border:2px solid var(--pc,var(--accent));animation:ringP 2.2s ease-out infinite;pointer-events:none}
+@keyframes ringP{from{transform:scale(1);opacity:.85}to{transform:scale(2);opacity:0}}
+/* labels */
+.mlabs .lb{transition:opacity .25s ease}.mlabs .lb.off{opacity:0}
+/* routes */
+.mdraw .rt{animation:rtFlow 1.2s linear infinite}
+@keyframes rtFlow{to{stroke-dashoffset:calc(-17px*var(--inv,1))}}
+.mdraw .rt.sel{stroke-width:calc(5.5px*var(--inv,1));filter:drop-shadow(0 0 3px #fff9)}
+.mdraw .rmk text{filter:drop-shadow(0 2px 3px #000a)}
+.rrt.on{outline:1px solid var(--accent);border-radius:8px}
+/* toolbar / misc */
+.mtool button.dis{opacity:.4}
+.mmw{position:absolute;top:8px;left:8px;z-index:5;min-height:0;padding:3px 12px;border-radius:99px;background:var(--paper);border:1px solid var(--line);cursor:pointer;font-size:.82em}.mmw[hidden]{display:none}
+.mtip{position:absolute;z-index:6;pointer-events:none;background:#000c;color:#fff;border-radius:8px;padding:2px 9px;font-size:.8em;white-space:nowrap}.mtip[hidden]{display:none}
+/* first-open reveal: sea, land, borders, points */
+.mview.intro{animation:iSea .45s ease backwards}
+.mview.intro .mcanvas svg{animation:iLand .9s .3s ease backwards}
+.mview.intro .mcanvas svg :is(path,polygon,polyline,rect,circle,ellipse,line){animation:iStroke .8s .95s ease backwards}
+@keyframes iSea{from{background-color:transparent}}@keyframes iLand{from{opacity:0;transform:scale(.985)}}@keyframes iStroke{from{stroke-opacity:0}}
+/* ===== v12 css: side dock, smart reading ===== */
+.mwrap .mview{height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:340px}
+.mdock{position:absolute;left:8px;top:8px;z-index:7;display:flex;flex-direction:column;gap:5px;max-height:calc(100% - 16px);overflow:auto;scrollbar-width:none}
+.mdock button{width:40px;height:40px;min-width:0;min-height:0;padding:0;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:inherit;font-size:1.05em;box-shadow:0 4px 12px -6px #000c;cursor:pointer}
+.mdock button.on{background:var(--accent);color:var(--bg)}.mdock button.dis{opacity:.4}
+.mdock button:not(.mdt):not(.on){background:var(--paper);color:var(--ink)}.mdock .mdt{margin-top:4px;background:var(--accent);color:var(--bg)}
+.mtpanel{position:absolute;left:58px;top:8px;z-index:7;width:min(300px,calc(100% - 70px));max-height:calc(100% - 16px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 14px 34px -14px #000d;animation:shUp .2s ease;transform-origin:left top}
+.mtpanel[hidden]{display:none}.mtp-t{font-size:.78em;opacity:.65;padding:2px 6px 6px}
+.mtp-g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mtp-g button{display:flex;align-items:center;justify-content:flex-start;gap:6px;text-align:start;min-height:44px;padding:6px 10px;border-radius:10px;font-size:.88em}
+.mtp-g button span{font-size:.92em}.mtp-g button.on{background:var(--accent);color:var(--bg)}
+.mmw{left:58px}
+.smx{display:grid;gap:8px}.smt{display:flex;flex-wrap:wrap;gap:6px}.smt span,.smt button{background:var(--ui);border-radius:99px;padding:3px 10px;font-size:.84em;border:1px solid var(--line)}
+.smt.tg button{opacity:.45;cursor:pointer}.smt.tg button.on{opacity:1;background:var(--accent);color:var(--bg)}
+.smp{display:flex;gap:4px}.smp i{width:26px;height:26px;border-radius:7px;border:1px solid var(--line)}
+.smr{display:flex;gap:8px;align-items:center;padding:4px 0;cursor:pointer}.smr input{width:20px;height:20px;flex:none}
+.mlabs .lb,.pin span{font-family:var(--lbf,inherit)}
+@media (max-height:620px){.mdock button{width:34px;height:34px}.mtpanel{left:50px}.mmw{left:50px}}
+body.nomo .mview,body.nomo .mview *,body.nomo .mview *::before,body.nomo .mview *::after,body.nomo .minfo{animation:none!important;transition:none!important}
 </style>
 </head>
 <body data-paper="card" class="ov">
@@ -1169,7 +1235,7 @@ $('#setn').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.data
 $('#setx').onclick=closeSet;$('#spBack').onclick=()=>{$('#sq').value='';$$('#setc .sp').forEach(p=>p.classList.remove('all'));$$('#setc .sc,#setc .srow,#setc .bigb,#setc .note').forEach(x=>x.classList.remove('hid'));$('#setp').dataset.v='menu'};$('#dscrim').onclick=closeSet;
 $('#setBtn').onclick=toggleSet;$('#lset').onclick=toggleSet;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#set').classList.contains('show')&&!$('#dlg').classList.contains('show')){e.preventDefault();closeSet()}});
-const APPV=10;let avUrl='';$$('#setn>*').forEach((e,i)=>e.style.setProperty('--i',i));
+const APPV=12;let avUrl='';$$('#setn>*').forEach((e,i)=>e.style.setProperty('--i',i));
 function drawProf(){const nm=cfg.name||'صديقي',av=$('#spAv'),ini=[...nm][0]||'ح';$('#spName').textContent=nm;$('#spAvI').textContent=cfg.av?'':ini;av.style.backgroundImage='';
  if(cfg.av)getM('avatar').then(b=>{if(avUrl)URL.revokeObjectURL(avUrl);if(b){avUrl=URL.createObjectURL(b);av.style.backgroundImage='url('+avUrl+')'}else $('#spAvI').textContent=ini});
  $('#spSub').textContent=nf(nov.length)+' رواية · '+nf(docs.length)+' عمل';$('#spBell').classList.toggle('new',cfg.seenV!==APPV);
@@ -1183,7 +1249,7 @@ function drawStats(){const P=$('#setc [data-p=stats]'),days=Object.keys(DAYLOG),
  for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');last.push([k,DAYLOG[k]||0,d])}const mx=Math.max(1,...last.map(x=>x[1]));
  P.innerHTML='<div class="sc"><h4>ملخص</h4><div class="stg"><div><b>'+nf(all)+'</b><small>كلمة في كل أعمالك</small></div><div><b>'+nf(docs.length)+'</b><small>عمل</small></div><div><b>'+nf(streak())+'</b><small>يوم متتالٍ 🔥</small></div><div><b>'+nf(today)+'</b><small>كلمة اليوم</small></div><div><b>'+nf(best)+'</b><small>أفضل يوم</small></div><div><b>'+nf(tot)+'</b><small>كلمة مسجّلة يومياً</small></div></div></div><div class="sc"><h4>آخر ١٤ يوماً</h4><div class="bars">'+last.map(([k,v,d])=>'<div title="'+k+': '+v+'"><i style="height:'+Math.max(v?6:2,Math.round(v/mx*100))+'%"></i><small>'+nf(d.getDate())+'</small></div>').join('')+'</div></div>';
  cfg.seenStats=1;st.set('w:cfg',cfg);drawProf()}
-const NEWS=[['الإصدار ١٠',['شجرة علاقات كاملة من معلومات الرواية بسبع طرق عرض: شبكي حر، شجري، شعاعي، دائري، حسب المجموعات، مصفوفة، قائمة','ألوان العلاقات حسب نوعها مع تصفية وبحث وتحديد وسحب البطاقات وتصدير صورة','نظام خرائط أقوى: KML وKMZ وGPX وCSV بجانب SVG وGeoJSON وTopoJSON، واختيار حقل الأسماء','تلوين المناطق حسب خاصية، وطبقات، وقياس مسافات ومسارات وأزمنة سفر، وأيقونات النقاط','خريطة مصغّرة وشريط مقياس وإحداثيات ونمط وشبكة وملء الشاشة وتصدير PNG','إصلاح وميض شاشة الدخول وزر القائمة في أقصى اليسار']],['الإصدار ٩',['قائمة جانبية متحركة بصورتك واسمك بدل نافذة الإعدادات (تدفع المحتوى جانباً)','أشكال بطاقات شجرة العلاقات: مستطيل عمودي أو مربع أو دائري أو بيضاوي أو أفقي','نص الشخصية الطويل يُختصر مع «انقر لقراءة المزيد» وزر للقفز إلى الشجرة','إحصاءات الكتابة: ملخص ومخطط آخر ١٤ يوماً','إصلاحات متفرقة']],['الإصدار ٨',['شجرة علاقات بسهمين متعاكسين لكل علاقة','نظام خرائط تفاعلي (SVG وGeoJSON وTopoJSON وصور)','بطاقات داخل الملف','١٨ ثيماً وأصوات وحركات جديدة']],['الإصدار ٧',['الخط الزمني للرواية','الكلمات المتكررة وهدف الكلمات اليومي']]];
+const NEWS=[['الإصدار ١٢',['شريط أدوات جانبي: الأدوات الأساسية فقط خارجاً (تكبير، تصغير، ملاءمة، رجوع، نقطة) وكل البقية في زر ☰ واحد','قراءة أذكى لملفات SVG: تعرّف على الغابات والصحارى والجبال والأنهار والطرق والبحار من الأسماء والطبقات والألوان','تحويل المدن والموانئ والقلاع والرموز الصغيرة إلى نقاط بأيقونات وأهمية، وتسمية المناطق من النصوص داخل الملف','فصل الزخارف والشعارات ومفاتيح الخريطة عن المناطق، وإظهار الخطوط والألوان المستخدمة، وتحويل الطرق إلى مسارات قابلة للقياس','طبقات تفاصيل لإخفاء أو إظهار كل نوع، واختيار خط التسميات']],['الإصدار ١١',['الخريطة: سحب بقصور ذاتي وحدود مرنة، وضغط مزدوج للتكبير وإصبعان للتصغير، وطيران سلس إلى الأماكن مع زر رجوع للمشهد السابق وتذكّر آخر موضع','ورقة معلومات سفلية بثلاثة مستويات (شريط، نصف، كاملة) تُسحب بمقبضها والخريطة ثابتة خلفها','تجميع النقاط المتقاربة في دوائر بعدّاد، وظهور تدريجي حسب الأهمية والتكبير، وتسميات مناطق بلا تصادم تتلاشى بنعومة','ضغطة مطوّلة تعرض كل ما تحت الإصبع من قارة إلى مدينة لتختار منها، وتلميح سريع بالفأرة','ربط المناطق: «المقيمون هنا» و«مرّوا من هنا» و«تتبع» (عاصمة تتبع مملكة)، وزر «▶ رحلة» يحرّك الكاميرا بين أحداث الرواية','مسارات متحركة بأيقونة تسير عليها، وانتقال لوني ناعم بين الأنماط، ورسم تدريجي عند أول فتح، وتبسيط الأشكال الدقيقة عند التصغير في الملفات الكبيرة']],['الإصدار ١٠',['شجرة علاقات كاملة من معلومات الرواية بسبع طرق عرض: شبكي حر، شجري، شعاعي، دائري، حسب المجموعات، مصفوفة، قائمة','ألوان العلاقات حسب نوعها مع تصفية وبحث وتحديد وسحب البطاقات وتصدير صورة','نظام خرائط أقوى: KML وKMZ وGPX وCSV بجانب SVG وGeoJSON وTopoJSON، واختيار حقل الأسماء','تلوين المناطق حسب خاصية، وطبقات، وقياس مسافات ومسارات وأزمنة سفر، وأيقونات النقاط','خريطة مصغّرة وشريط مقياس وإحداثيات ونمط وشبكة وملء الشاشة وتصدير PNG','إصلاح وميض شاشة الدخول وزر القائمة في أقصى اليسار']],['الإصدار ٩',['قائمة جانبية متحركة بصورتك واسمك بدل نافذة الإعدادات (تدفع المحتوى جانباً)','أشكال بطاقات شجرة العلاقات: مستطيل عمودي أو مربع أو دائري أو بيضاوي أو أفقي','نص الشخصية الطويل يُختصر مع «انقر لقراءة المزيد» وزر للقفز إلى الشجرة','إحصاءات الكتابة: ملخص ومخطط آخر ١٤ يوماً','إصلاحات متفرقة']],['الإصدار ٨',['شجرة علاقات بسهمين متعاكسين لكل علاقة','نظام خرائط تفاعلي (SVG وGeoJSON وTopoJSON وصور)','بطاقات داخل الملف','١٨ ثيماً وأصوات وحركات جديدة']],['الإصدار ٧',['الخط الزمني للرواية','الكلمات المتكررة وهدف الكلمات اليومي']]];
 function drawAbout(){$('#setc [data-p=about]').innerHTML=NEWS.map(([v,L])=>'<div class="sc"><h4>'+v+'</h4><ul class="news">'+L.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');cfg.seenV=APPV;st.set('w:cfg',cfg);drawProf()}
 
 $('#sBk').onclick=()=>makeBackup();$('#sIm').onclick=()=>$('#fj').click();
@@ -1867,8 +1933,8 @@ function mapSummary(a){return modal(`<h3>تحليل الخريطة</h3><div clas
   info();prev();
   if(F('#mpk'))F('#mpk').onchange=()=>{try{const r=geo2svg(a._gj,{nameKey:F('#mpk').value});Object.assign(a,{svg:r.svg,rc:r.rc,names:r.names,geo:r.geo||a.geo});info();prev()}catch(e){toast(e.message)}};
   F('#mph').onclick=()=>fmtHelp();F('#dno').onclick=()=>done(null);F('#dok').onclick=()=>{const n=F('#mpn').value.trim();if(!n){F('#mpn').focus();return}done({name:n})};setTimeout(()=>F('#mpn').focus(),80)})}
-function stripLinks(rg,pins){Object.values(rg).forEach(r=>{delete r.emb;delete r.ch;delete r.g;delete r.ev});pins.forEach(p=>{p.ch='';p.geo=''})}
-function applyMeta(rec,meta){const pins=(meta.pins||[]).filter(p=>p&&typeof p.x==='number'&&typeof p.y==='number').map(p=>({id:p.id||uid(),x:p.x,y:p.y,label:String(p.label||''),d:String(p.d||''),icon:p.icon||'',c:p.c||'',geo:'',ch:''}));
+function stripLinks(rg,pins){Object.values(rg).forEach(r=>{delete r.emb;delete r.ch;delete r.g;delete r.ev;delete r.pass});pins.forEach(p=>{p.ch='';p.geo=''})}
+function applyMeta(rec,meta){const pins=(meta.pins||[]).filter(p=>p&&typeof p.x==='number'&&typeof p.y==='number').map(p=>({id:p.id||uid(),x:p.x,y:p.y,label:String(p.label||''),d:String(p.d||''),icon:p.icon||'',c:p.c||'',pr:p.pr||1,geo:'',ch:''}));
  rec.pins=pins;rec.rg=meta.rg&&typeof meta.rg==='object'?meta.rg:{};stripLinks(rec.rg,pins);
  rec.routes=(meta.routes||[]).filter(r=>r&&Array.isArray(r.pts)).map(r=>({id:r.id||uid(),name:String(r.name||'مسار'),c:r.c||'',pts:r.pts.filter(q=>Array.isArray(q)&&q.length===2)}));
  const st=meta.st||{};['th','bw','ls','fo','grid','mini','lab','cl','wu','un','dh'].forEach(k=>{if(st[k]!==undefined)rec[k]=st[k]});if(meta.geo&&meta.geo.W){rec.geo=meta.geo;rec.gm=1}}
@@ -1885,7 +1951,7 @@ async function exportMap(m){const b=await getM('mp_'+m.id);if(!b)return toast('�
  if(m.kind==='img'){const ext=(b.type||'').includes('png')?'png':'jpg';return dl(ext,b,b.type||'image/jpeg',m.name+'.'+ext)}
  const doc=new DOMParser().parseFromString(await mapSvgText(m),'image/svg+xml'),root=doc.documentElement;root.querySelectorAll('metadata#hibr-map').forEach(x=>x.remove());
  Object.entries(m.rg||{}).forEach(([rid,r])=>{if(!r.c)return;const el=[...root.querySelectorAll('[id]')].find(x=>x.id===rid);if(!el)return;(el.matches(SHAPES)?[el]:[...el.querySelectorAll(SHAPES)]).forEach(s=>s.setAttribute('style',(s.getAttribute('style')||'').replace(/fill:[^;]*;?/g,'')+';fill:'+r.c))});
- const meta={v:2,name:m.name,pins:(m.pins||[]).map(p=>({id:p.id,x:p.x,y:p.y,label:p.label,d:p.d,icon:p.icon,c:p.c})),routes:m.routes||[],rg:Object.fromEntries(Object.entries(m.rg||{}).map(([k,r])=>[k,{n:r.n,d:r.d,c:r.c,nm:r.nm,k:r.k,h:r.h}])),st:{th:m.th,bw:m.bw,ls:m.ls,fo:m.fo,grid:m.grid,mini:m.mini,lab:m.lab,cl:m.cl,wu:m.wu,un:m.un,dh:m.dh},geo:m.geo||null};
+ const meta={v:2,name:m.name,pins:(m.pins||[]).map(p=>({id:p.id,x:p.x,y:p.y,label:p.label,d:p.d,icon:p.icon,c:p.c,pr:p.pr})),routes:m.routes||[],rg:Object.fromEntries(Object.entries(m.rg||{}).map(([k,r])=>[k,{n:r.n,d:r.d,c:r.c,nm:r.nm,k:r.k,h:r.h,par:r.par}])),st:{th:m.th,bw:m.bw,ls:m.ls,fo:m.fo,grid:m.grid,mini:m.mini,lab:m.lab,cl:m.cl,wu:m.wu,un:m.un,dh:m.dh},geo:m.geo||null};
  const md=doc.createElementNS(SVGNS,'metadata');md.setAttribute('id','hibr-map');md.textContent=JSON.stringify(meta);root.insertBefore(md,root.firstChild);dl('svg',new Blob([new XMLSerializer().serializeToString(root)],{type:'image/svg+xml'}),'image/svg+xml',m.name+'.svg')}
 async function mapPNG(S){const m=S.m,W=S.bw,H=S.bh,sc=Math.min(3,3200/W),c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);const x=c.getContext('2d'),cs=getComputedStyle(S.vw);
  x.fillStyle=(cs.getPropertyValue('--sea').trim())||'#1d1812';x.fillRect(0,0,c.width,c.height);
@@ -2086,6 +2152,303 @@ $('#lgrid').addEventListener('click',async e=>{const gx=e.target.closest('[data-
   else if(r==='rep'){const f=await pickFile('.svg,.json,.geojson,.topojson,.kml,.kmz,.gpx,.csv,.tsv,image/*');if(!f)return;let a2;try{a2=await analyzeMap(f)}catch(x){return toast(x.message||'تعذّر تحليل الملف')}const blob=a2.kind==='img'?a2.blob:new Blob([a2.svg],{type:'image/svg+xml'});if(await putM('mp_'+m.id,blob)){m.kind=a2.kind;m.rc=a2.rc;m.fmt=a2.format;if(a2.geo){m.gm=1;m.geo=a2.geo;m.wu=Math.round(a2.geo.wkm*10)/10;m.un=m.un||'km'}saveLib();renderLib();toast('استُبدل الملف ✓')}else toast('تعذّر الحفظ')}
   else if(r==='del'&&await ask('حذف الخريطة؟','ستُحذف الخريطة ونقاطها ومناطقها ومساراتها نهائياً.','حذف',true)){delItem('mp',m);nav={l:'maps',nv:m.nv};renderLib()}}});
 document.addEventListener('keydown',e=>{if(!MV||nav.l!=='map'||e.target.closest('input,textarea,select')||document.querySelector('#dlg.show'))return;const S=MV,r=S.vw.getBoundingClientRect();if(e.key==='+'||e.key==='=')zoomAt(S,r.width/2,r.height/2,S.k*1.3,true);else if(e.key==='-')zoomAt(S,r.width/2,r.height/2,S.k/1.3,true);else if(e.key==='0')mapFit(S,true);else if(e.key==='Escape'&&S.wrap.classList.contains('full')){S.wrap.classList.remove('full');setTimeout(()=>{mapLayout(S);applyStyle(S)},80)}else if(e.key.startsWith('Arrow')){const d=60;if(e.key==='ArrowLeft')S.x+=d;else if(e.key==='ArrowRight')S.x-=d;else if(e.key==='ArrowUp')S.y+=d;else S.y-=d;mapApply(S)}});
+
+/* ===== v11: map experience (inertia, flight, bottom sheet, clustering, smart labels, journey) ===== */
+const mOn=()=>cfg.motion!==false&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+const PR_LV=[[1,'مهم / عاصمة'],[2,'مدينة / ميناء'],[3,'قرية / صغير']],PR_Z={1:0,2:1.8,3:3.6},ROUTE_IC=['🚶','🐎','⛵','🐪','🐉','🛶'];
+const KLV=['قارة','دولة','إقليم','بحر','جزيرة','جبل','غابة','نهر','مدينة','قرية','أخرى'];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rgOfEl=(S,e)=>{let r=e;while(r&&r!==S.cv&&!(r.getAttribute&&r.getAttribute('data-rg')==='1'))r=r.parentElement;return r&&r!==S.cv&&r.getAttribute?r:null};
+/* ---------- camera: flight, history, inertia, soft bounds ---------- */
+function camStop(S){if(S.cam){cancelAnimationFrame(S.cam.raf);S.cam=null}}
+function camUI(S){const b=S.wrap&&S.wrap.querySelector('[data-mt=back]');if(b)b.classList.toggle('dis',!(S.hist&&S.hist.length))}
+function camPush(S){const h=S.hist=S.hist||[],c={k:S.k,x:S.x,y:S.y},l=h[h.length-1];if(l&&Math.abs(l.k-c.k)<1e-6&&Math.abs(l.x-c.x)<2&&Math.abs(l.y-c.y)<2)return;h.push(c);if(h.length>20)h.shift();camUI(S)}
+function camDone(S){mapPinsVis(S);mapLod(S);viewSave(S)}
+function camTo(S,k,x,y,o){o=o||{};if(!isFinite(k+x+y))return Promise.resolve();camStop(S);const vw=S.vw.clientWidth,vh=S.vw.clientHeight;k=Math.max(S.k0*.8,Math.min(k,S.k0*60));if(!o.noHist)camPush(S);
+ if(!mOn()||o.instant){S.k=k;S.x=x;S.y=y;mapApply(S);camDone(S);return Promise.resolve()}
+ const k0=S.k,c0={x:(vw/2-S.x)/k0,y:(vh/2-S.y)/k0},c1={x:(vw/2-x)/k,y:(vh/2-y)/k},dist=Math.hypot(c1.x-c0.x,c1.y-c0.y)*Math.max(k0,k)/Math.max(vw,vh,1),
+  dur=Math.min(1500,Math.max(450,450+dist*500)),dip=Math.min(.5,dist*.3),l0=Math.log(k0),l1=Math.log(k);
+ return new Promise(res=>{const t0=performance.now(),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,st=S.cam={raf:0};
+  const step=now=>{if(S.cam!==st)return res();const t=Math.min(1,(now-t0)/dur),p=ease(t);let kk=Math.exp(l0+(l1-l0)*p)*(1-dip*Math.sin(Math.PI*t));kk=Math.max(S.k0*.8,kk);
+   const cx=c0.x+(c1.x-c0.x)*p,cy=c0.y+(c1.y-c0.y)*p;S.k=kk;S.x=vw/2-cx*kk;S.y=vh/2-cy*kk;mapApply(S);
+   if(t<1)st.raf=requestAnimationFrame(step);else{S.cam=null;S.k=k;S.x=x;S.y=y;mapApply(S);camDone(S);res()}};st.raf=requestAnimationFrame(step)})}
+function camBounds(S){const vw=S.vw.clientWidth,vh=S.vw.clientHeight,cw=S.bw*S.k,ch=S.bh*S.k,mx=Math.min(vw,vh)*.22;return{x0:Math.min(mx-cw,(vw-cw)/2),x1:Math.max(vw-mx,(vw-cw)/2),y0:Math.min(mx-ch,(vh-ch)/2),y1:Math.max(vh-mx,(vh-ch)/2)}}
+const camOut=S=>{const b=camBounds(S);return S.x<b.x0-.5||S.x>b.x1+.5||S.y<b.y0-.5||S.y>b.y1+.5};
+function camFling(S,vx,vy){camStop(S);if(!mOn()){const b=camBounds(S);S.x=Math.max(b.x0,Math.min(b.x1,S.x));S.y=Math.max(b.y0,Math.min(b.y1,S.y));mapApply(S);camDone(S);return}
+ const st=S.cam={raf:0};let last=performance.now();
+ const ax=(p,v,lo,hi,dt,f)=>{let a=0;if(p<lo)a=(lo-p)*220-v*30;else if(p>hi)a=(hi-p)*220-v*30;else v*=f;return[p+(v+a*dt/2)*dt,v+a*dt]};
+ const step=now=>{if(S.cam!==st)return;const dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;const b=camBounds(S),f=Math.exp(-dt*3.6);
+  let r=ax(S.x,vx,b.x0,b.x1,dt,f);S.x=r[0];vx=r[1];r=ax(S.y,vy,b.y0,b.y1,dt,f);S.y=r[0];vy=r[1];mapApply(S);
+  if(Math.abs(vx)<8&&Math.abs(vy)<8&&!camOut(S)){S.cam=null;camDone(S);return}
+  if(Math.abs(vx)<8&&Math.abs(vy)<8&&camOut(S)){const d=Math.max(Math.abs(S.x-Math.max(b.x0,Math.min(b.x1,S.x))),Math.abs(S.y-Math.max(b.y0,Math.min(b.y1,S.y))));if(d<.6){S.x=Math.max(b.x0,Math.min(b.x1,S.x));S.y=Math.max(b.y0,Math.min(b.y1,S.y));mapApply(S);S.cam=null;camDone(S);return}}
+  st.raf=requestAnimationFrame(step)};st.raf=requestAnimationFrame(step)}
+function elTarget(S,el){const r=localRect(S,el),vw=S.vw.clientWidth,vh=S.vw.clientHeight;let nk=Math.min(vw*.6/Math.max(r.w,1),vh*.4/Math.max(r.h,1));nk=Math.max(S.k0,Math.min(nk,S.k0*14));return{k:nk,x:vw/2-(r.x+r.w/2)*nk,y:vh*.34-(r.y+r.h/2)*nk}}
+focusEl=function(S,el){const t=elTarget(S,el);return camTo(S,t.k,t.x,t.y)};
+focusPt=function(S,xp,yp){const vw=S.vw.clientWidth,vh=S.vw.clientHeight,nk=Math.max(S.k0,S.k0*5);return camTo(S,nk,vw/2-S.bw*xp/100*nk,vh/2-S.bh*yp/100*nk)};
+const _mapFit=mapFit;mapFit=function(S,sm){if(sm&&S.cv){const vh=S.vw.clientHeight||500;camTo(S,S.k0,(S.bw-S.bw*S.k0)/2,(vh-S.bh*S.k0)/2);return}_mapFit(S,sm)};
+/* saved position (per map) */
+function viewSave(S){const m=S.m;if(!m||S.noSave)return;const vw=S.vw.clientWidth,vh=S.vw.clientHeight;if(!vw||!S.bw||!S.bh)return;
+ const v={z:+(S.k/S.k0).toFixed(3),fx:+((vw/2-S.x)/(S.bw*S.k)).toFixed(4),fy:+((vh/2-S.y)/(S.bh*S.k)).toFixed(4)},o=m.view;if(o&&Math.abs(o.z-v.z)<.01&&Math.abs(o.fx-v.fx)<.003&&Math.abs(o.fy-v.fy)<.003)return;m.view=v;saveSoon()}
+function viewRestore(S){const v=S.m.view;if(!v||!(v.z>0))return;const vw=S.vw.clientWidth,vh=S.vw.clientHeight;S.k=Math.max(S.k0*.8,Math.min(S.k0*60,S.k0*v.z));S.x=vw/2-v.fx*S.bw*S.k;S.y=vh/2-v.fy*S.bh*S.k;mapApply(S)}
+/* gestures: inertia, elastic edges, double tap, two-finger tap, long press */
+const _mpDown=mpDown,_mpMove=mpMove,_mpUp=mpUp,_mapTap=mapTap;
+mpDown=function(S,e){const pn0=S.vw.querySelector('.mtpanel');if(pn0&&!pn0.hidden&&!e.target.closest('.mtpanel,.mdock')){pn0.hidden=true;const t0=S.vw.querySelector('.mdt');if(t0)t0.classList.remove('on')}if(e.target.closest('.mmw,.mtip,.mdock,.mtpanel'))return;if(!e.target.closest('.minfo,.mlist,.mtp,.mmini,.mleg')){camStop(S);if(S.jr)jStop(S);S.vs=[];S.lpDone=false;clearTimeout(S.lpT);
+  if(S.ptr.size===0&&!mapUI.tool){const x=e.clientX,y=e.clientY,id=e.pointerId;S.lpT=setTimeout(()=>{const p=S.ptr.get(id);if(p&&S.ptr.size===1&&S.moved<8&&!S.pinch){S.lpDone=true;layerPick(S,p.x,p.y)}},520)}
+  if(S.ptr.size===1){S.tf={t:Date.now(),s:{[e.pointerId]:[e.clientX,e.clientY]}};const o=[...S.ptr.entries()][0];S.tf.s[o[0]]=[o[1].x,o[1].y]}}
+ _mpDown(S,e)};
+mpMove=function(S,e){if(S.ptr.size===1&&S.ptr.has(e.pointerId)){const a=S.vs=S.vs||[];a.push([performance.now(),e.clientX,e.clientY]);if(a.length>8)a.shift();if(S.moved>8)clearTimeout(S.lpT)}
+ _mpMove(S,e);if(S.ptr.size===1&&camOut(S)){const b=camBounds(S),el=(p,lo,hi)=>p<lo?lo+(p-lo)*.8:p>hi?hi+(p-hi)*.8:p;S.x=el(S.x,b.x0,b.x1);S.y=el(S.y,b.y0,b.y1);mapApply(S)}};
+mpUp=function(S,e){clearTimeout(S.lpT);const p=S.ptr.get(e.pointerId);if(!p)return _mpUp(S,e);
+ if(S.lpDone){S.lpDone=false;S.ptr.delete(e.pointerId);return}
+ const wasTap=S.moved<8&&Date.now()-p.t<600&&!S.pinch;
+ if(S.pinch&&S.ptr.size===2&&S.tf&&Date.now()-S.tf.t<380){const s=S.tf.s[e.pointerId],o=[...S.ptr.entries()].find(q=>q[0]!==e.pointerId);let small=!!s&&Math.hypot(e.clientX-s[0],e.clientY-s[1])<16;if(o){const so=S.tf.s[o[0]];if(so&&Math.hypot(o[1].x-so[0],o[1].y-so[1])>16)small=false}
+  if(small){S.ptr.delete(e.pointerId);const r=S.vw.getBoundingClientRect(),c=o?[o[1].x,e.clientX]:[e.clientX,e.clientX];zoomAt(S,(c[0]+c[1])/2-r.left,(e.clientY+(o?o[1].y:e.clientY))/2-r.top,S.k/2,true);return}}
+ if(wasTap&&e.pointerType!=='mouse'){const now=Date.now(),L=S.lt1;if(L&&now-L.t<330&&Math.hypot(e.clientX-L.x,e.clientY-L.y)<34){S.lt1=null;S.ptr.delete(e.pointerId);const r=S.vw.getBoundingClientRect();zoomAt(S,e.clientX-r.left,e.clientY-r.top,S.k*2.2,true);return}S.lt1={t:now,x:e.clientX,y:e.clientY}}
+ const single=S.ptr.size===1&&!S.pinch&&S.moved>=8;_mpUp(S,e);
+ if(S.ptr.size===0){let vx=0,vy=0;const a=S.vs||[];if(single&&a.length>1){const n=performance.now(),z=a.filter(q=>n-q[0]<110);if(z.length>1){const f=z[0],l=z[z.length-1],dt=(l[0]-f[0])/1000;if(dt>.004){vx=(l[1]-f[1])/dt;vy=(l[2]-f[2])/dt;const sp=Math.hypot(vx,vy);if(sp>4200){vx*=4200/sp;vy*=4200/sp}}}}
+  S.vs=[];if(Math.hypot(vx,vy)>140||camOut(S))camFling(S,vx,vy);else camDone(S)}};
+mapTap=async function(S,cx,cy){if(!mapUI.tool){const e0=document.elementFromPoint(cx,cy),pin=e0&&e0.closest&&e0.closest('.pin');
+  if(pin&&+pin.dataset.cn>1){const vw=S.vw.clientWidth,vh=S.vw.clientHeight,nk=Math.min(S.k*2.6,S.k0*60);camTo(S,nk,vw/2-S.bw*(+pin.dataset.cx)/100*nk,vh/2-S.bh*(+pin.dataset.cy)/100*nk);return}
+  if(S.m.kind==='vec'&&e0&&!pin&&!e0.closest('.minfo,.mlist,.mtp,.mmini,.mleg,.mmw')&&!rgOfEl(S,e0)){const h=nearLine(S,cx,cy);if(h){selReg(S,h);return}}}
+ return _mapTap(S,cx,cy)};
+function nearLine(S,cx,cy){const isLine=r=>{const s=r.matches(SHAPES)?r:r.querySelector(SHAPES);return !!s&&getComputedStyle(s).fill==='none'};
+ for(const rad of[9,16]){for(let a=0;a<8;a++){const e=document.elementFromPoint(cx+rad*Math.cos(a*Math.PI/4),cy+rad*Math.sin(a*Math.PI/4));if(!e||(e.closest&&e.closest('.pin,.minfo,.mlist,.mtp,.mmini,.mleg')))continue;const r=rgOfEl(S,e);if(r&&isLine(r))return r}}return null}
+/* long press: pick from everything under the finger */
+async function layerPick(S,cx,cy){const m=S.m,seen=new Set(),L=[];
+ document.elementsFromPoint(cx,cy).forEach(e=>{const pin=e.closest&&e.closest('.pin');if(pin&&!seen.has('p'+pin.dataset.pid)){seen.add('p'+pin.dataset.pid);const p=(m.pins||[]).find(q=>q.id===pin.dataset.pid);if(p)L.push({t:(p.icon||'📍')+' نقطة · '+p.label,v:{pin:p.id},o:-1,a:0})}
+  const r=rgOfEl(S,e);if(r&&!seen.has(r.id)){seen.add(r.id);const rr=(m.rg||{})[r.id]||{},kv=KLV.indexOf(rr.k);let a=0;try{const b=r.getBoundingClientRect();a=b.width*b.height}catch(_){}L.push({t:(rr.k?rr.k+' · ':'')+regName(m,r),v:{rid:r.id},o:kv<0?5.5:kv,a})}});
+ L.sort((x,y)=>x.o-y.o||y.a-x.a);if(!L.length)return;let c=L[0].v;if(L.length>1){if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}c=await choose('ما تحت إصبعك (من الأكبر إلى الأصغر)',L.map(x=>({t:x.t,v:x.v})));if(!c)return}
+ if(c.pin){pinMenu(S,c.pin);return}const el=regEl(S,c.rid);if(el){selReg(S,el);focusEl(S,el)}}
+/* ---------- bottom sheet (3 levels) ---------- */
+const _infoPanel=infoPanel,_selReg=selReg;
+selReg=function(S,el){el.classList.remove('tiny');_selReg(S,el);S.vw.classList.add('hasSel')};
+clearReg=function(S){if(S.sel)S.sel.classList.remove('sel');S.sel=null;S.vw.classList.remove('hasSel');const i=S.vw.querySelector('.minfo');if(!i||i.hidden)return;
+ if(!mOn()){i.hidden=true;i.innerHTML='';return}i.classList.add('out');setTimeout(()=>{if(!S.sel){i.hidden=true;i.innerHTML='';i.classList.remove('out')}},210)};
+infoPanel=function(S,el){_infoPanel(S,el);shEnhance(S,S.vw.querySelector('.minfo'),el)};
+function shSet(box,lv){box.classList.remove('lv-p','lv-h','lv-f');box.classList.add('lv-'+lv);box.style.removeProperty('height');mapUI.sheetLv=lv}
+function shSub(S,box,el){const m=S.m,r=(m.rg||{})[el.id]||{},par=r.par&&regEl(S,r.par),n=(r.ch||[]).length,sub=box.querySelector('.mi-sub');if(sub)sub.textContent=(r.k||'منطقة')+(par?' · تتبع '+regName(m,par):'')+(n?' · 👤 '+nf(n):'')}
+function shEnhance(S,box,el){if(!box)return;box.classList.remove('out');
+ box.insertAdjacentHTML('afterbegin','<div class="sh-hd" role="button" aria-label="مقبض الورقة"><i></i></div>');
+ const hd=box.querySelector('.mi-h');if(hd)hd.insertAdjacentHTML('afterend','<div class="mi-sub"></div>');
+ const mich=box.querySelector('#mich');if(mich)mich.insertAdjacentHTML('afterend','<div class="mi-l" id="mipa"></div><div class="mi-l" id="mipr"></div>');
+ shSet(box,mapUI.sheetLv||'p');shSub(S,box,el);shRows(S,el,box);
+ if(mich){const fix=()=>{const b=mich.querySelector(':scope>b');if(b&&!b.textContent.includes('المقيمون'))b.textContent='👤 المقيمون هنا'};fix();new MutationObserver(fix).observe(mich,{childList:true})}
+ if(box._v11)return;box._v11=1;
+ /* drag the handle / header to change level */
+ box.addEventListener('pointerdown',e=>{const g=e.target.closest('.sh-hd,.mi-sub');if(!g)return;e.stopPropagation();const h0=box.offsetHeight,vh=S.vw.clientHeight,lv=[100,vh*.52,vh*.92],y0=e.clientY,t0=performance.now();let mv=0,last=[t0,e.clientY];g.setPointerCapture(e.pointerId);box.style.transition='none';
+  const mm=ev=>{const dy=ev.clientY-y0;mv=Math.max(mv,Math.abs(dy));box.style.height=Math.max(40,Math.min(vh*.95,h0-dy))+'px';last=[performance.now(),ev.clientY]};
+  const up=ev=>{g.removeEventListener('pointermove',mm);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);box.style.transition='';
+   if(mv<6){const c=box.classList.contains('lv-p')?'h':box.classList.contains('lv-h')?'f':'p';shSet(box,c);return}
+   const cur=box.offsetHeight,vel=(ev.clientY-last[1])/Math.max(1,performance.now()-last[0]);
+   if(cur<70){clearReg(S);return}
+   let i=lv.reduce((b,v,j)=>Math.abs(v-cur)<Math.abs(lv[b]-cur)?j:b,0);if(vel<-.5)i=Math.min(2,Math.max(i,lv.findIndex(v=>v>cur)<0?2:lv.findIndex(v=>v>cur)));else if(vel>.5)i=Math.max(0,Math.min(i,lv.map((v,j)=>v<cur?j:-1).filter(j=>j>=0).pop()??0));
+   shSet(box,['p','h','f'][i])};
+  g.addEventListener('pointermove',mm);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)});
+ box.addEventListener('click',async e=>{const bt=e.target.closest('button,i');if(!bt||!S.sel)return;const el=S.sel,m=S.m,rid=el.id,rg=(m.rg=m.rg||{}),R=()=>(rg[rid]=rg[rid]||{});
+  if(bt.dataset.k!==undefined){setTimeout(()=>shSub(S,box,el),0);return}
+  if(bt.dataset.xap){const L=chr.filter(c=>c.nv===m.nv&&!((rg[rid]||{}).pass||[]).includes(c.id));if(!L.length)return toast('لا توجد شخصيات أخرى لربطها');const q=await choose('شخصية مرّت من «'+regName(m,el)+'»',L.map(c=>({t:c.name,v:c.id})));if(q){(R().pass=R().pass||[]).push(q);saveLib();shRows(S,el,box)}return}
+  if(bt.dataset.xrp){const r=R();r.pass=(r.pass||[]).filter(x=>x!==bt.dataset.xrp);saveLib();shRows(S,el,box);return}
+  if(bt.dataset.xpp){const ex=new Set([rid]);let ch=true;while(ch){ch=false;Object.keys(rg).forEach(k=>{if(rg[k]&&rg[k].par&&ex.has(rg[k].par)&&!ex.has(k)){ex.add(k);ch=true}})}
+   const q=await pickRegion(S,'«'+regName(m,el)+'» تتبع…',ex);if(q){R().par=q;saveLib();shRows(S,el,box);shSub(S,box,el)}return}
+  if(bt.dataset.xpc){delete R().par;saveLib();shRows(S,el,box);shSub(S,box,el);return}
+  if(bt.dataset.xor){const t=regEl(S,bt.dataset.xor);if(t){selReg(S,t);focusEl(S,t)}return}
+  })}
+async function pickRegion(S,title,excl){const all=[...S.svg.querySelectorAll('[data-rg="1"]')].filter(e=>!excl.has(e.id));let L=all;if(all.length>60){const q=await askText(title,'','text','ابحث بالاسم…');if(!q||!q.trim())return null;const t=q.trim().toLowerCase();L=all.filter(e=>regName(S.m,e).toLowerCase().includes(t))}
+ L=L.slice(0,40);if(!L.length){toast('لا نتائج');return null}return choose(title,L.map(e=>({t:regName(S.m,e),v:e.id})))}
+function shRows(S,el,box){const m=S.m,rid=el.id,rg=m.rg||{},r=rg[rid]||{},F=s=>box.querySelector(s);if(!F('#mipa'))return;
+ const ps=(r.pass||[]).map(id=>chr.find(c=>c.id===id)).filter(Boolean);
+ F('#mipa').innerHTML='<b>🚶 مرّوا من هنا</b> '+ps.map(c=>'<span class="chip"><button data-oc="'+c.id+'">'+esc(c.name)+'</button><i data-xrp="'+c.id+'">✕</i></span>').join('')+'<button class="chip add" data-xap="1">＋ ربط شخصية</button>';
+ const par=r.par&&regEl(S,r.par),kids=Object.keys(rg).filter(k=>rg[k]&&rg[k].par===rid&&regEl(S,k));
+ F('#mipr').innerHTML='<b>🔗 العلاقة</b> '+(par?'<span class="chip">تتبع: <button data-xor="'+esc(r.par)+'">'+esc(regName(m,par))+'</button><i data-xpc="1">✕</i></span>':'<button class="chip add" data-xpp="1">＋ تتبع (مملكة / مدينة…)</button>')+kids.slice(0,10).map(k=>'<span class="chip">يتبعها: <button data-xor="'+esc(k)+'">'+esc(regName(m,regEl(S,k)))+'</button></span>').join('')+(kids.length>10?'<small>+'+nf(kids.length-10)+'</small>':'')}
+/* ---------- pins: priority dialog, clustering, progressive reveal ---------- */
+pinDialog=function(S,p,isNew){return modal('<h3>'+(isNew?'نقطة جديدة':'تعديل النقطة')+'</h3><input id="pl" maxlength="60" placeholder="اسم النقطة" autocomplete="off"><textarea id="pd" rows="3" placeholder="وصف أو ملاحظات…"></textarea><div class="fl">الأيقونة</div><div class="sw sg" id="pi">'+PIN_ICONS.map(i=>'<button data-i="'+i+'">'+i+'</button>').join('')+'</div><div class="fl">اللون</div><div class="sw" id="pc"><button data-c="" class="pcx">تلقائي</button>'+RG_PAL.map(c=>'<button data-c="'+c+'" style="background:'+c+'"></button>').join('')+'</div><div class="fl">الأهمية (تحدد متى تظهر عند التكبير)</div><div class="sw sg" id="pp">'+PR_LV.map(x=>'<button data-r="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="dact">'+(isNew?'':'<button id="pdel">🗑 حذف</button>')+'<span style="flex:1"></span><button id="dno">إلغاء</button><button id="dok" class="on">'+(isNew?'إضافة':'حفظ')+'</button></div>',(s,done)=>{
+  const F=i=>s.querySelector(i),v={label:p.label,d:p.d||'',icon:p.icon||'📍',c:p.c||'',pr:p.pr||1};F('#pl').value=v.label;F('#pd').value=v.d;
+  const mark=()=>{F('#pi').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.i===v.icon));F('#pc').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===v.c));F('#pp').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.r===v.pr))};mark();
+  F('#pi').onclick=e=>{const b=e.target.closest('[data-i]');if(b){v.icon=b.dataset.i;mark()}};F('#pc').onclick=e=>{const b=e.target.closest('[data-c]');if(b){v.c=b.dataset.c;mark()}};F('#pp').onclick=e=>{const b=e.target.closest('[data-r]');if(b){v.pr=+b.dataset.r;mark()}};
+  F('#dno').onclick=()=>done(false);if(F('#pdel'))F('#pdel').onclick=()=>done('del');F('#dok').onclick=()=>{const t=F('#pl').value.trim();if(!t){F('#pl').focus();F('#pl').classList.remove('shake');void F('#pl').offsetWidth;F('#pl').classList.add('shake');return}p.label=t;p.d=F('#pd').value;p.icon=v.icon;p.c=v.c;p.pr=v.pr;done(true)};setTimeout(()=>F('#pl').focus(),80)})};
+const _mapPins=mapPins;mapPins=function(S){_mapPins(S);const P=S.m.pins||[];[...S.pinsL.children].forEach((b,i)=>{const p=P[i];if(!p)return;b.style.setProperty('--d',Math.min(i,40)*45+'ms');if(p.pr===1)b.classList.add('cap');const c=document.createElement('b');c.className='cnt';b.appendChild(c)});mapPinsVis(S)};
+function mapPinsVis(S){const P=S.m.pins||[],L=S.pinsL;if(!L||!L.children.length)return;const z=S.k/S.k0,many=P.length>12,vw=S.vw.clientWidth,vh=S.vw.clientHeight,R=46,byId=new Map(P.map((p,i)=>[p.id,i]));
+ const items=[];[...L.children].forEach(el=>{const i=byId.get(el.dataset.pid);if(i===undefined)return;const p=P[i],pr=p.pr||1,sx=p.x/100*S.bw*S.k+S.x,sy=p.y/100*S.bh*S.k+S.y,lvl=many&&z<PR_Z[pr];items.push({el,p,i,pr,sx,sy,lvl,near:sx>-200&&sx<vw+200&&sy>-200&&sy<vh+200})});
+ items.sort((a,b)=>a.pr-b.pr||a.i-b.i);const cl=[],grid=new Map(),key=(x,y)=>x+','+y,noCl=z>=22;
+ items.forEach(it=>{it.mem=null;it.hid=false;if(it.lvl||!it.near){it.hid=it.lvl;return}if(noCl){return}
+  const gx=Math.floor(it.sx/R),gy=Math.floor(it.sy/R);let hit=null;for(let a=gx-1;a<=gx+1&&!hit;a++)for(let b=gy-1;b<=gy+1&&!hit;b++){const q=grid.get(key(a,b));if(q)for(const c of q){if(Math.hypot(it.sx-c.sx,it.sy-c.sy)<R){hit=c;break}}}
+  if(hit){hit.n++;hit.cx+=it.p.x;hit.cy+=it.p.y;it.hid=true}else{const c={rep:it,sx:it.sx,sy:it.sy,n:1,cx:it.p.x,cy:it.p.y};cl.push(c);const k=key(gx,gy);(grid.get(k)||grid.set(k,[]).get(k)).push(c)}});
+ const cm=new Map(cl.map(c=>[c.rep,c]));
+ items.forEach(it=>{const el=it.el,c=cm.get(it),n=c?c.n:1;el.classList.toggle('hid',it.hid);if(n>1){el.dataset.cn=n;el.dataset.cx=(c.cx/n).toFixed(3);el.dataset.cy=(c.cy/n).toFixed(3);const b=el.querySelector('.cnt');if(b)b.textContent=nf(n)}else{delete el.dataset.cn}})}
+/* ---------- region labels: inside the shape, no collisions, fade ---------- */
+const lbPts=new WeakMap();
+function innerPt(S,el,cr){let c=lbPts.get(el);if(c===undefined){c=null;try{let sh=el.matches(SHAPES)?el:null;if(!sh){const k=[...el.querySelectorAll(SHAPES)];if(k.length&&k.length<=30)sh=k.map(s=>{const b=s.getBoundingClientRect();return[s,b.width*b.height]}).sort((a,b)=>b[1]-a[1])[0][0]}
+   if(sh&&sh.isPointInFill){const bb=sh.getBBox(),pt=S.svg.createSVGPoint();for(const[fx,fy]of[[.5,.5],[.5,.38],[.5,.62],[.38,.5],[.62,.5],[.38,.38],[.62,.38],[.38,.62],[.62,.62],[.26,.5],[.74,.5],[.5,.26],[.5,.74]]){pt.x=bb.x+bb.width*fx;pt.y=bb.y+bb.height*fy;if(sh.isPointInFill(pt)){c={sh,x:pt.x,y:pt.y};break}}}}catch(_){c=null}lbPts.set(el,c)}
+ if(!c)return null;try{const pt=S.svg.createSVGPoint();pt.x=c.x;pt.y=c.y;const sp=pt.matrixTransform(c.sh.getScreenCTM());return{x:(sp.x-cr.left)/S.k,y:(sp.y-cr.top)/S.k}}catch(_){return null}}
+mapLabels=function(S){S.labs.innerHTML='';S.lbl=[];if(!S.svg||!S.m.lab){mapLabVis(S);return}const cr=S.cv.getBoundingClientRect(),fr=document.createDocumentFragment();
+ S.svg.querySelectorAll('[data-rg="1"]').forEach(el=>{if(el.style.display==='none'||el.classList.contains('tiny')||(S.m.kh&&S.m.kh.includes(el.getAttribute('data-kt'))))return;const nm=regName(S.m,el);if(!nm||nm===el.id)return;const r=localRect(S,el);if(!r.w&&!r.h)return;const c=innerPt(S,el,cr),d=document.createElement('div');d.className='lb off';d.textContent=nm;const lx=c?c.x:r.x+r.w/2,ly=c?c.y:r.y+r.h/2;d.style.left=lx+'px';d.style.top=ly+'px';d._lx=lx;d._ly=ly;d._w0=r.w;d._a=r.w*r.h;S.lbl.push(d);fr.appendChild(d)});
+ S.lbl.sort((a,b)=>b._a-a._a);S.labs.appendChild(fr);S.lbl.forEach(d=>{d._w=d.offsetWidth;d._h=d.offsetHeight});mapLabVis(S)};
+mapLabVis=function(S){if(!S||!S.vw)return;mapPinsVis(S);mapLod(S);if(!S.cam&&!(S.ptr&&S.ptr.size)){if(camOut(S))camFling(S,0,0);else viewSave(S)}
+ if(!S.labs||!S.lbl||!S.lbl.length)return;const vw=S.vw.clientWidth,vh=S.vw.clientHeight,placed=[],on=new Set();
+ for(const d of S.lbl){const sw=d._w0*S.k;if(sw<46||d._w>sw*1.3)continue;const sx=d._lx*S.k+S.x,sy=d._ly*S.k+S.y;if(sx<-30||sx>vw+30||sy<-20||sy>vh+20)continue;
+  const bx=sx-d._w/2-3,by=sy-d._h/2-2,bw=d._w+6,bh=d._h+4;let ok=true;for(const q of placed){if(bx<q[0]+q[2]&&bx+bw>q[0]&&by<q[1]+q[3]&&by+bh>q[1]){ok=false;break}}if(ok){placed.push([bx,by,bw,bh]);on.add(d)}}
+ S.lbl.forEach(d=>{const off=!on.has(d);if(d._off!==off){d._off=off;d.classList.toggle('off',off)}})};
+/* level of detail: skip drawing specks when zoomed out (big files) */
+function mapLod(S){if(!S.svg)return;if(!S.lodEls){const a=[...S.svg.querySelectorAll('[data-rg="1"]')];S.lodEls=a.length<500?[]:a.map(e=>{let b;try{b=e.getBBox()}catch(_){b={width:0,height:0}}return[e,Math.max(b.width,b.height)]})}
+ if(!S.lodEls.length)return;const vb=S.svg.viewBox&&S.svg.viewBox.baseVal,u=vb&&vb.width?S.bw/vb.width:1,th=1.2/(S.k*u),key=Math.round(Math.log2(th)*2)/2;if(S.lodKey===key)return;S.lodKey=key;S.lodEls.forEach(([e,s])=>e.classList.toggle('tiny',s<th&&e!==S.sel))}
+/* ---------- routes: flowing dashes + traveller icon ---------- */
+const _drawDraw=drawDraw;drawDraw=function(S){_drawDraw(S);const d=S.draw,m=S.m;if(!d)return;const R=(m.routes||[]).filter(r=>r.pts.length>1),ls=d.querySelectorAll('.rt');ls.forEach((l,i)=>{if(R[i]&&R[i].id===S.selRt)l.classList.add('sel')});
+ const r=R.find(q=>q.id===S.selRt);if(!r)return;const W=S.bw,H=S.bh,pts=r.pts.map(q=>[q[0]*W/100,q[1]*H/100]);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+ const path='M'+pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' L'),dur=Math.min(30,Math.max(5,len/55)).toFixed(1);
+ d.insertAdjacentHTML('beforeend','<g class="rmk"><text style="font-size:calc(24px*var(--inv,1))" text-anchor="middle" dominant-baseline="central" x="0" y="0" '+(mOn()?'':'transform="translate('+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1)+')"')+'>'+esc(r.ic||'🐎')+(mOn()?'<animateMotion dur="'+dur+'s" repeatCount="indefinite" path="'+path+'"/>':'')+'</text></g>')};
+const _mapDrawer=mapDrawer;mapDrawer=function(S,tab){_mapDrawer(S,tab);const L=S.vw.querySelector('.mlist');if(!L||L.hidden)return;
+ L.querySelectorAll('.rrt').forEach(row=>{const id=row.dataset.rt,r=(S.m.routes||[]).find(q=>q.id===id);if(r&&!row.querySelector('[data-xri]')){row.insertAdjacentHTML('beforeend','<button data-xri="'+id+'" title="أيقونة الحركة على المسار">'+(r.ic||'🐎')+'</button>');if(id===S.selRt)row.classList.add('on')}});
+ if(!L._v11){L._v11=1;L.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.rz||b.dataset.xri;if(!id)return;const r=(S.m.routes||[]).find(q=>q.id===id);if(!r)return;S.selRt=r.id;if(b.dataset.xri){r.ic=ROUTE_IC[(ROUTE_IC.indexOf(r.ic||ROUTE_IC[1])+1)%ROUTE_IC.length];saveLib();mapDrawer(S,'rt')}drawDraw(S)})}};
+/* ---------- style transitions ---------- */
+/* ---------- journey: fly through story events in order ---------- */
+function jStops(S){const m=S.m,rg=m.rg||{},out=[];tls.filter(t=>t.nv===m.nv).forEach(t=>{for(const rid in rg){const r=rg[rid];if(r&&Array.isArray(r.ev)&&r.ev.includes(t.id)){const el=regEl(S,rid);if(el){out.push({t,el});break}}}});return out}
+function jStop(S){if(!S.jr)return;S.jr.stop=true;S.jr=null;const b=S.wrap&&S.wrap.querySelector('[data-mt=play]');if(b){b.classList.remove('on');b.textContent='▶ رحلة'}hint(S)}
+async function jPlay(S){if(S.jr){jStop(S);return}if(!S.svg)return toast('الرحلة تعمل مع الخرائط التفاعلية (SVG وما شابهها)');const L=jStops(S);if(!L.length)return toast('اربط أحداث الخط الزمني بمناطق الخريطة أولاً: اختر منطقة ← «ربط حدث»');
+ const J=S.jr={stop:false},b=S.wrap.querySelector('[data-mt=play]');if(b){b.classList.add('on');b.textContent='⏸ إيقاف'}const h=S.vw.querySelector('.mhint');
+ for(let i=0;i<L.length&&!J.stop;i++){const x=L[i];h.textContent=nf(i+1)+' / '+nf(L.length)+' · '+x.t.name+(x.t.when?' — '+x.t.when:'');selReg(S,x.el);const t=elTarget(S,x.el);await camTo(S,t.k,t.x,t.y);if(J.stop)break;await sleep(mOn()?2300:1600)}
+ if(S.jr===J)jStop(S)}
+/* ---------- wiring after each map render ---------- */
+const _renderMapView=renderMapView;renderMapView=async function(nn){await _renderMapView(nn);const S=MV;if(!S||!S.wrap||S._v11||nav.l!=='map')return;S._v11=1;mapEnhance(S)};
+function mapEnhance(S){const m=S.m,vw=S.vw,tb=S.wrap.querySelector('.mtool'),fit=tb&&tb.querySelector('[data-mt=fit]');
+ if(fit)fit.insertAdjacentHTML('afterend','<button data-mt="back" class="dis" title="العودة للمشهد السابق">↩</button>');const ms=tb&&tb.querySelector('[data-mt=measure]');if(ms)ms.insertAdjacentHTML('afterend','<button data-mt="play" title="رحلة تمرّ بأحداث الرواية بترتيبها">▶ رحلة</button>');
+ vw.insertAdjacentHTML('beforeend','<button class="mmw" data-mw="1" hidden>🌍 العالم كله</button><div class="mtip" hidden></div>');
+ mapUI.seen=mapUI.seen||{};const first=!mapUI.seen[m.id];mapUI.seen[m.id]=1;S.noSave=true;
+ if(!mapUI.focus)viewRestore(S);
+ if(first&&mOn()){vw.classList.add('intro');S.pinsL.classList.add('pin-in');setTimeout(()=>{vw.classList.remove('intro');S.pinsL.classList.remove('pin-in')},3000)}
+ setTimeout(()=>{S.noSave=false},1200);camDone(S);
+ vw.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||S.ptr.size||!S.svg)return;const tip=vw.querySelector('.mtip');if(S._tp)return;S._tp=requestAnimationFrame(()=>{S._tp=0;const el=document.elementFromPoint(e.clientX,e.clientY),r=el&&!el.closest('.pin,.minfo,.mlist,.mtp,.mmini,.mleg,.mmw')?rgOfEl(S,el):null;if(!r){tip.hidden=true;return}const rr=(m.rg||{})[r.id]||{},vr=vw.getBoundingClientRect();tip.textContent=regName(m,r)+(rr.k?' · '+rr.k:'');tip.style.left=Math.min(vr.width-130,e.clientX-vr.left+14)+'px';tip.style.top=Math.max(4,e.clientY-vr.top-34)+'px';tip.hidden=false})});
+ vw.addEventListener('pointerleave',()=>{const t=vw.querySelector('.mtip');if(t)t.hidden=true})}
+const _mapMeta=mapMeta;mapMeta=function(S){_mapMeta(S);try{const w=S.vw.querySelector('.mmw'),mm=S.vw.querySelector('.mmini');if(w&&mm)w.hidden=!(S.k>S.k0*1.15)}catch(_){}};
+$('#lgrid').addEventListener('click',e=>{if(nav.l!=='map'||!MV)return;const S=MV,w=e.target.closest('[data-mw]');if(w){mapFit(S,true);return}const b=e.target.closest('[data-mt=back],[data-mt=play]');if(!b)return;
+ if(b.dataset.mt==='back'){const h=S.hist;if(!h||!h.length)return;const c=h.pop();camUI(S);camTo(S,c.k,c.x,c.y,{noHist:true})}else jPlay(S)});
+
+/* ===== v12: smart map reading (types, icons, fonts, decor, roads) + side tool dock ===== */
+const mkRe=(en,ar)=>new RegExp('(?:^|[^a-z])(?:'+en+')s?(?:[^a-z]|$)'+(ar?'|(?:^|[^\\u0600-\\u06FF])(?:ال|بال|لل|وال|و)?(?:'+ar+')(?:[^\\u0600-\\u06FF]|$)':''),'i');
+const TAX=[
+['decor','زخرفة','🧭',mkRe('legend|compass|scale|title|frame|cartouche|logo|emblem|watermark|credits','مفتاح الخريطة|بوصلة|مقياس|عنوان|إطار|شعار|علامة مائية|ختم|زخرف'),0,0],
+['capital','عاصمة','👑',mkRe('capital|cap','عاصمة'),1,1],
+['port','ميناء','⚓',mkRe('port|harbou?r|dock|pier','ميناء|مرفأ|مرسى'),1,2],
+['castle','قلعة','🏰',mkRe('castle|fort|fortress|keep|citadel|tower','قلعة|حصن|برج|قصر'),1,2],
+['temple','معبد','🛕',mkRe('temple|shrine|church|mosque|monastery|abbey','معبد|مسجد|كنيسة|ضريح|دير|جامع'),1,3],
+['ruin','أطلال','🏚',mkRe('ruins?|tomb|crypt','أطلال|خرائب|مقبرة|قبر'),1,3],
+['village','قرية','🏘',mkRe('village|hamlet|settlement|outpost|camp','قرية|قرى|مستوطنة|عزبة|مخيم'),1,3],
+['city','مدينة','🏙',mkRe('city|cities|town|metropolis','مدينة|مدن|بلدة|حاضرة'),1,2],
+['river','نهر','🏞',mkRe('river|stream|creek|waterway|canal','نهر|أنهار|وادي|جدول|قناة'),0,0],
+['road','طريق','🛣',mkRe('road|route|highway|path|trail|street|caravan','طريق|طرق|درب|شارع|قافلة'),0,0],
+['border','حدود','🚧',mkRe('border|boundary|frontier|wall','حدود|سور|جدار'),0,0],
+['swamp','مستنقع','🪵',mkRe('swamp|marsh|bog|fen','مستنقع|أهوار|هور|مستنقعات'),0,0],
+['ice','جليد','❄️',mkRe('ice|snow|glacier|tundra|arctic','جليد|ثلج|ثلوج|قطب'),0,0],
+['desert','صحراء','🏜',mkRe('desert|dunes?|sand|wasteland|badlands','صحراء|صحاري|رمال|كثبان|قفر'),0,0],
+['forest','غابة','🌲',mkRe('forest|woods?|jungle|taiga|woodland|grove','غابة|غابات|أحراش|أشجار|حرش'),0,0],
+['mountain','جبل','⛰',mkRe('mount|mountains?|hills?|peaks?|ranges?|cliffs?|highlands?|plateau','جبل|جبال|تلال|قمة|هضبة|سلسلة'),0,0],
+['island','جزيرة','🏝',mkRe('island|isle|archipelago|atoll','جزيرة|جزر|أرخبيل'),0,0],
+['sea','بحر','🌊',mkRe('sea|ocean|water|gulf|bay|lake|lagoon|strait','بحر|بحار|محيط|خليج|بحيرة|مياه|مضيق'),0,0],
+['farm','سهل','🌾',mkRe('farm|fields?|plains?|meadow|grassland|pasture|steppe|valley','مزرعة|حقل|حقول|سهل|سهول|مرعى'),0,0],
+['kingdom','دولة','🏳',mkRe('kingdom|country|nation|empire|realm|province|duchy|state|region','دولة|مملكة|إمبراطورية|إقليم|ولاية|محافظة|دوقية'),0,0]];
+const TKEY=Object.fromEntries(TAX.map(t=>[t[0],t])),TLBL=Object.fromEntries(TAX.map(t=>[t[1],t]));
+TAX.forEach(t=>{if(!RG_KINDS.includes(t[1])&&t[0]!=='decor')RG_KINDS.splice(RG_KINDS.length-1,0,t[1])});
+KLV.splice(0,KLV.length,'قارة','دولة','عاصمة','إقليم','بحر','جزيرة','جبل','صحراء','غابة','سهل','مستنقع','جليد','نهر','طريق','مدينة','ميناء','قلعة','معبد','قرية','أطلال','حدود','أخرى');
+const GEN=/^(r\d+|path\d*|g\d*|circle\d*|rect\d*|polygon\d*|polyline\d*|ellipse\d*|use\d*|image\d*|text\d*|layer\d*|svg\d*|shape\d*|obj\d*|_x[0-9a-f]+_.*|[a-z]{0,3}[-_]?\d{2,}|st\d+|cls-?\d+)$/i;
+const txtOf=el=>[el.id,el.getAttribute('data-name'),el.getAttribute('inkscape:label'),el.getAttribute('class'),(el.querySelector(':scope>title')||{}).textContent].filter(Boolean).join(' ');
+function typeOf(el,root,only){let e=el,i=0;while(e&&e!==root&&i<=3){const t=txtOf(e);if(t)for(const T of TAX){if(only&&!only(T))continue;if(T[3].test(t))return T}e=e.parentElement;i++}return null}
+let RB={sc:1,ox:0,oy:0};const ux=v=>v/RB.sc+RB.ox,uy=v=>v/RB.sc+RB.oy;
+function rbox(el){try{const b=el.getBBox(),M=el.getCTM();if(!M||(!b.width&&!b.height&&el.localName!=='circle'))return null;const xs=[],ys=[];[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].forEach(([x,y])=>{xs.push(M.a*x+M.c*y+M.e);ys.push(M.b*x+M.d*y+M.f)});const X0=Math.min(...xs),Y0=Math.min(...ys),w=(Math.max(...xs)-X0)/RB.sc,h=(Math.max(...ys)-Y0)/RB.sc,x0=ux(X0),y0=uy(Y0);return{x:x0,y:y0,w,h,cx:x0+w/2,cy:y0+h/2,a:w*h}}catch(_){return null}}
+function pointIn(el,x,y){const L=el.matches(SHAPES)?[el]:[...el.querySelectorAll(SHAPES)].slice(0,40);for(const sh of L){try{if(!sh.isPointInFill)return true;const M=sh.getCTM();if(!M)continue;if(sh.isPointInFill(new DOMPoint((x-RB.ox)*RB.sc,(y-RB.oy)*RB.sc).matrixTransform(M.inverse())))return true}catch(_){}}return false}
+function hexOf(c){const m=/rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(c||'');return m?'#'+[m[1],m[2],m[3]].map(v=>Math.round(+v).toString(16).padStart(2,'0')).join(''):null}
+function hslOf(hex){const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360}return[h,s,l]}
+function colorType(el,rb,tot){const hx=hexOf(getComputedStyle(el.matches(SHAPES)?el:(el.querySelector(SHAPES)||el)).fill);if(!hx)return null;const[h,s,l]=hslOf(hx),f=rb.a/tot;
+ if(l>.88&&s<.25&&f>.004)return TKEY.ice;if(s<.12){return l<.55&&l>.2&&f>.004?TKEY.mountain:null}
+ if(h>=175&&h<=255&&s>.2&&f>.02)return TKEY.sea;if(h>=70&&h<170&&s>.18&&f>.004)return l<.38?TKEY.forest:TKEY.farm;if(h>=28&&h<=62&&s>.2&&l>.55&&f>.004)return TKEY.desert;return null}
+/* survey the live SVG: nothing is changed here */
+function smartSurvey(S){const t0=performance.now(),svg=S.svg,m=S.m,vb=svg.viewBox.baseVal,W=vb.width||1,H=vb.height||1,rg=m.rg||{},tot=W*H,late=()=>performance.now()-t0>3500;
+ svg.querySelectorAll('.tiny').forEach(e=>e.classList.remove('tiny'));S.lodKey=null;RB={sc:(svg.getBoundingClientRect().width||W)/W,ox:vb.x,oy:vb.y};
+ const px=x=>+((x-vb.x)/W*100).toFixed(3),py=y=>+((y-vb.y)/H*100).toFixed(3),A={kinds:[],names:[],pins:[],hideRg:[],decor:[],unreg:[],rel:[],routes:[],types:{},fonts:[],pal:[],logos:0,texts:0,auto:(m.pins||[]).filter(p=>p.auto).length};
+ const nameOfRg=el=>{const r=rg[el.id]||{};return r.nm||el.getAttribute('data-name')||''},isGen=n=>!n||GEN.test(n.trim()),pretty=id=>GEN.test(id||'')?'':String(id||'').replace(/[_-]+/g,' ').trim();
+ /* decor: legends, compass, frames, logos */
+ const dset=new Set(),addD=e=>{if(!e||dset.has(e))return;for(const d of dset)if(d.contains(e))return;[...dset].forEach(d=>{if(e.contains(d))dset.delete(d)});dset.add(e)};
+ svg.querySelectorAll('[id],[class],[data-name]').forEach(e=>{if(e.closest('defs,clipPath,mask,symbol,pattern,metadata'))return;const t=txtOf(e);if(t&&TKEY.decor[3].test(t)){const b=rbox(e);if(!b||b.a<tot*.5)addD(e)}});
+ svg.querySelectorAll('image').forEach(im=>{if(im.closest('defs,symbol,pattern'))return;const b=rbox(im);A.logos++;if(b&&(b.w<W*.3||b.h<H*.3))addD(im)});
+ const inDecor=el=>{for(const d of dset)if(d===el||d.contains(el))return true;return false};
+ A.decor=[...dset];
+ const regs=[...svg.querySelectorAll('[data-rg="1"]')].map(el=>({el,rb:rbox(el)})).filter(r=>r.rb&&!inDecor(r.el));
+ regs.forEach(r=>{if(dset.has(r.el)||inDecor(r.el))A.unreg.push(r.el.id)});
+ svg.querySelectorAll('[data-rg="1"]').forEach(el=>{if(inDecor(el))A.unreg.push(el.id)});
+ /* kinds from names / classes / group names, then colour as a fallback */
+ regs.forEach(({el,rb})=>{if(late())return;let T=typeOf(el,svg,t=>t[0]!=='decor');if(!T)T=colorType(el,rb,tot);if(!T)return;A.types[T[0]]=(A.types[T[0]]||0)+1;el.setAttribute('data-kt',T[0]);if(!(rg[el.id]&&rg[el.id].k))A.kinds.push([el.id,T[1]])});
+ /* texts inside the file */
+ const texts=[...svg.querySelectorAll('text')].filter(t=>!t.closest('defs,symbol,clipPath,mask')&&!inDecor(t)).map(t=>({t,s:t.textContent.replace(/\s+/g,' ').trim(),rb:rbox(t),used:false})).filter(x=>x.s&&x.s.length<=40&&x.rb);A.texts=texts.length;
+ const nearText=(b,lim)=>{let best=null,bd=lim;texts.forEach(x=>{if(x.used)return;const dx=Math.max(0,Math.abs(b.cx-x.rb.cx)-x.rb.w/2),dy=Math.max(0,Math.abs(b.cy-x.rb.cy)-x.rb.h/2),d=Math.hypot(dx,dy);if(d<bd){bd=d;best=x}});return best};
+ /* points: tiny regions / tiny marks => pins with icons */
+ const seen=[],isDup=(x,y,n)=>seen.some(q=>Math.abs(q[0]-x)<.35&&Math.abs(q[1]-y)<.35&&q[2]===n),pin=(b,T,name,hideId)=>{const x=px(b.cx),y=py(b.cy);if(!name||isDup(x,y,name)||A.pins.length>=400)return false;seen.push([x,y,name]);const NP=['mountain','island','forest','desert','river','sea'],T2=T[0]==='capital'?T:(TAX.find(t=>t[4]&&t[3].test(name))||(T===TKEY.city&&TAX.find(t=>NP.includes(t[0])&&t[3].test(name)))||T);A.pins.push({id:uid(),x,y,label:name,d:'',icon:T2[2],c:'',geo:'',ch:'',pr:T2[5]||2,auto:1,kt:T2[0]});if(hideId)A.hideRg.push(hideId);return true};
+ const ptOnly=T=>T[4];
+ regs.forEach(({el,rb})=>{if(late()||rb.w>W*.022||rb.h>H*.036||el.getAttribute('data-rg')!=='1')return;const T=typeOf(el,svg,ptOnly);if(!T)return;const nm=nameOfRg(el);let n=nm,tx=null;if(isGen(n)){tx=nearText(rb,W*.035);n=tx?tx.s:pretty(el.id)}if(pin(rb,T,n,el.id)&&tx)tx.used=true});
+ svg.querySelectorAll('circle,ellipse,use,image,path,polygon,rect').forEach(el=>{if(late()||A.pins.length>=400)return;if(el.closest('defs,symbol,clipPath,mask,pattern,metadata')||inDecor(el))return;const ra=el.closest('[data-rg="1"]');if(ra&&(ra===el||ra.localName!=='g'||!typeOf(ra,svg,ptOnly)))return;const rb=rbox(el);if(!rb||rb.w>W*.022||rb.h>H*.036)return;let T=typeOf(el,svg,ptOnly),tx=null,n=el.getAttribute('data-name')||el.getAttribute('inkscape:label')||(el.querySelector(':scope>title')||{}).textContent||(isGen(el.id)?'':el.id);
+  if(isGen(n)){tx=nearText(rb,W*.026);n=tx?tx.s:''}if(!T&&tx&&/^(circle|ellipse|use|image)$/.test(el.localName))T=TKEY.city;if(!T)return;if(pin(rb,T,n)&&tx){tx.used=true;if(ra&&!A.unreg.includes(ra.id))A.unreg.push(ra.id)}});
+ /* names for unnamed regions from the texts that sit on them */
+ const order=regs.slice().sort((a,b)=>a.rb.a-b.rb.a),named=new Set();
+ texts.forEach(x=>{if(x.used||late())return;for(const r of order){if(named.has(r.el.id)||!isGen(nameOfRg(r.el)))continue;const b=r.rb;if(x.rb.cx<b.x||x.rb.cx>b.x+b.w||x.rb.cy<b.y||x.rb.cy>b.y+b.h)continue;if(pointIn(r.el,x.rb.cx,x.rb.cy)){A.names.push([r.el.id,x.s]);named.add(r.el.id);x.used=true;break}}});
+ /* hierarchy: small settlement regions inside a kingdom region */
+ if(regs.length<1400){const par=regs.filter(r=>{const k=(rg[r.el.id]||{}).k;return k==='دولة'||k==='إقليم'||k==='قارة'||r.el.getAttribute('data-kt')==='kingdom'}).sort((a,b)=>a.rb.a-b.rb.a);
+  regs.forEach(({el,rb})=>{if(late())return;const T=typeOf(el,svg,ptOnly);if(!T||(rg[el.id]||{}).par)return;for(const p of par){if(p.el===el||p.rb.a<=rb.a)continue;if(rb.cx<p.rb.x||rb.cx>p.rb.x+p.rb.w||rb.cy<p.rb.y||rb.cy>p.rb.y+p.rb.h)continue;if(pointIn(p.el,rb.cx,rb.cy)){A.rel.push([el.id,p.el.id]);break}}})}
+ /* roads and rivers => measurable routes */
+ regs.forEach(({el})=>{if(late()||A.routes.length>=40)return;const k=el.getAttribute('data-kt');if(k!=='road'&&k!=='river')return;const sh=el.matches(SHAPES)?el:el.querySelector('path,polyline,line');if(!sh||!sh.getTotalLength||getComputedStyle(sh).fill!=='none')return;try{const L=sh.getTotalLength(),M=sh.getCTM();if(L<W*.04||!M)return;const n=Math.min(60,Math.max(3,Math.ceil(L/(W*.012)))),pts=[];for(let i=0;i<=n;i++){const p=sh.getPointAtLength(L*i/n);pts.push([px(ux(M.a*p.x+M.c*p.y+M.e)),py(uy(M.b*p.x+M.d*p.y+M.f))])}
+  const nm=nameOfRg(el);A.routes.push({id:uid(),name:isGen(nm)?(TKEY[k][1]+' '+(A.routes.length+1)):nm,c:hexOf(getComputedStyle(sh).stroke)||'#ffd166',pts,auto:1,rid:el.id})}catch(_){}});
+ /* fonts and palette */
+ const fc={};texts.forEach(x=>{const f=(getComputedStyle(x.t).fontFamily||'').split(',')[0].replace(/["']/g,'').trim();if(f)fc[f]=(fc[f]||0)+1});svg.querySelectorAll('style').forEach(s=>{(s.textContent.match(/@font-face\s*{[^}]*}/g)||[]).forEach(b=>{const f=/font-family\s*:\s*["']?([^;"'}]+)/.exec(b);if(f)fc[f[1].trim()]=(fc[f[1].trim()]||0)+1})});A.fonts=Object.entries(fc).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+ const pc={};regs.forEach(({el,rb})=>{const hx=hexOf(getComputedStyle(el.matches(SHAPES)?el:(el.querySelector(SHAPES)||el)).fill);if(hx)pc[hx]=(pc[hx]||0)+rb.a});A.pal=Object.entries(pc).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+ return A}
+function decorKey(svg,el){if(el.id)return'#'+el.id;const t=el.localName,i=[...svg.querySelectorAll(t)].indexOf(el);return t+':'+i}
+function decorFind(svg,k){if(k[0]==='#')return svg.getElementById?svg.getElementById(k.slice(1)):svg.querySelector('[id="'+k.slice(1)+'"]');const[t,i]=k.split(':');return svg.querySelectorAll(t)[+i]||null}
+function smartApply(S,A,o){const m=S.m,rg=m.rg=m.rg||{},n={k:0,nm:0,pin:0,rel:0,rt:0,dec:0};
+ if(o.kinds)A.kinds.forEach(([id,l])=>{(rg[id]=rg[id]||{}).k=l;n.k++});
+ if(o.names)A.names.forEach(([id,s])=>{const r=(rg[id]=rg[id]||{});if(!r.nm){r.nm=s;n.nm++}});
+ if(o.pins){m.pins=m.pins||[];A.pins.forEach(p=>{m.pins.push(p);n.pin++});A.hideRg.forEach(id=>{(rg[id]=rg[id]||{}).h=1})}
+ if(o.rel)A.rel.forEach(([c,p])=>{const r=(rg[c]=rg[c]||{});if(!r.par){r.par=p;n.rel++}});
+ if(o.roads){m.routes=m.routes||[];A.routes.forEach(r=>{m.routes.push({id:r.id,name:r.name,c:r.c,pts:r.pts,auto:1});n.rt++})}
+ if(o.decor){const ks=new Set(m.decor||[]);A.decor.forEach(e=>{ks.add(decorKey(S.svg,e));n.dec++});m.decor=[...ks];(A.unreg||[]).forEach(id=>{const r=(rg[id]=rg[id]||{});r.xr=1})}
+ m.enr={t:Date.now(),rc:m.rc,types:A.types,fonts:A.fonts,pal:A.pal,logos:A.logos,texts:A.texts};saveLib();return n}
+/* applied on every open: type tags, decor, hidden types, label font */
+function smartPersist(S){const m=S.m,svg=S.svg;if(!svg)return;const rg=m.rg||{};
+ svg.querySelectorAll('[data-rg="1"]').forEach(el=>{const r=rg[el.id];if(!r)return;if(r.xr){el.removeAttribute('data-rg');return}const T=r.k&&TLBL[r.k];if(T)el.setAttribute('data-kt',T[0])});
+ (m.decor||[]).forEach(k=>{const e=decorFind(svg,k);if(e){e.setAttribute('data-kt','decor');e.removeAttribute('data-rg');e.querySelectorAll('[data-rg="1"]').forEach(x=>x.removeAttribute('data-rg'))}});
+ TAX.forEach(t=>S.vw.classList.toggle('kh-'+t[0],!!(m.kh&&m.kh.includes(t[0]))));if(m.lf)S.vw.style.setProperty('--lbf',m.lf)}
+const _mapPins2=mapPins;mapPins=function(S){_mapPins2(S);const P=S.m.pins||[];[...S.pinsL.children].forEach((b,i)=>{if(P[i]&&P[i].kt)b.setAttribute('data-kt',P[i].kt)})};
+(()=>{let c='';TAX.forEach(t=>{c+='.mview.kh-'+t[0]+' [data-kt="'+t[0]+'"]{display:none!important}'});const st=document.createElement('style');st.textContent=c;document.head.appendChild(st)})();
+/* summary dialog */
+async function smartDialog(S){const A=smartSurvey(S),m=S.m,tl=Object.entries(A.types).sort((a,b)=>b[1]-a[1]);
+ const row=(id,t,n,on)=>n?'<label class="smr"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+'> <span>'+t+' <b>'+nf(n)+'</b></span></label>':'';
+ const o=await modal('<h3>🔍 التحليل الذكي للملف</h3><div class="smx"><p class="note">قرأتُ الأسماء والفئات والألوان والنصوص والرموز داخل الملف. اختر ما تريد تطبيقه:</p>'+
+  (tl.length?'<div class="smt">'+tl.map(([k,v])=>'<span>'+TKEY[k][2]+' '+TKEY[k][1]+' ×'+nf(v)+'</span>').join('')+'</div>':'<p class="note">لم أتعرّف على أنواع في هذا الملف.</p>')+
+  (A.pal.length?'<div class="smp">'+A.pal.map(c=>'<i style="background:'+c+'" title="'+c+'"></i>').join('')+'</div>':'')+
+  '<p class="note">'+(A.fonts.length?'الخطوط: '+A.fonts.map(esc).join('، ')+' · ':'')+nf(A.texts)+' نصاً · '+nf(A.logos)+' صورة/شعار</p>'+
+  row('o_k','تحديد نوع المناطق (غابة، صحراء، جبل…)',A.kinds.length,1)+row('o_n','تسمية المناطق من النصوص داخل الملف',A.names.length,1)+row('o_p','تحويل المدن والموانئ والرموز الصغيرة إلى نقاط بأيقونات',A.pins.length,!(m.pins||[]).length)+row('o_r','ربط المدن بالممالك التي تقع فيها',A.rel.length,1)+row('o_d','فصل الزخارف والشعارات والمفاتيح عن المناطق',A.decor.length,1)+row('o_t','تحويل الطرق والأنهار إلى مسارات قابلة للقياس',A.routes.length,0)+
+  (A.auto?'<button id="o_x" class="danger">🗑 حذف النقاط التلقائية ('+nf(A.auto)+')</button>':'')+'</div><div class="dact"><button id="dno">إلغاء</button><span style="flex:1"></span><button id="dok" class="on">تطبيق</button></div>',(s,done)=>{const F=i=>s.querySelector(i),on=i=>F(i)&&F(i).checked;
+   if(F('#o_x'))F('#o_x').onclick=()=>done({del:1});F('#dno').onclick=()=>done(null);F('#dok').onclick=()=>done({kinds:on('#o_k'),names:on('#o_n'),pins:on('#o_p'),rel:on('#o_r'),decor:on('#o_d'),roads:on('#o_t')})});
+ if(!o)return;if(o.del){m.pins=(m.pins||[]).filter(p=>!p.auto);Object.values(m.rg||{}).forEach(r=>{if(r.h===1)delete r.h});saveLib();smartRefresh(S);return toast('حُذفت النقاط التلقائية')}
+ const n=smartApply(S,A,o);smartRefresh(S);toast('طُبّق: '+[n.k&&nf(n.k)+' نوعاً',n.nm&&nf(n.nm)+' اسماً',n.pin&&nf(n.pin)+' نقطة',n.rel&&nf(n.rel)+' علاقة',n.rt&&nf(n.rt)+' مساراً',n.dec&&nf(n.dec)+' زخرفة'].filter(Boolean).join(' · ')||'لا تغييرات')}
+function smartRefresh(S){smartPersist(S);if(typeof applyVis==='function')try{applyVis(S)}catch(_){}mapPins(S);if(S.m.lab)mapLabels(S);drawDraw(S);S.lodKey=null;mapLabVis(S)}
+async function smartAuto(S){const m=S.m;if(m.kind!=='vec'||!S.svg||(m.enr&&m.enr.rc===m.rc))return;let A;try{A=smartSurvey(S)}catch(e){m.enr={t:Date.now(),rc:m.rc};return}
+ const o={kinds:1,names:1,rel:1,decor:1,pins:!(m.pins||[]).length},n=smartApply(S,A,o);if(n.k||n.nm||n.pin||n.dec||n.rel){smartRefresh(S);toast('قرأتُ الملف: '+[n.k&&nf(n.k)+' نوعاً',n.nm&&nf(n.nm)+' اسماً',n.pin&&nf(n.pin)+' نقطة',n.dec&&nf(n.dec)+' زخرفة'].filter(Boolean).join(' · ')+' — راجع ☰ ← التحليل الذكي')}}
+/* types filter + label font */
+async function typesDialog(S){const m=S.m,cnt={};S.svg&&S.svg.querySelectorAll('[data-kt]').forEach(e=>{const k=e.getAttribute('data-kt');cnt[k]=(cnt[k]||0)+1});(m.pins||[]).forEach(p=>{if(p.kt)cnt[p.kt]=(cnt[p.kt]||0)+1});const ks=TAX.filter(t=>cnt[t[0]]);if(!ks.length)return toast('لا توجد أنواع معرّفة بعد. جرّب ☰ ← التحليل الذكي');
+ m.kh=m.kh||[];await modal('<h3>🧩 طبقات التفاصيل</h3><p class="note">أخفِ أو أظهر كل نوع من العناصر.</p><div class="smt tg" id="tg">'+ks.map(t=>'<button data-t="'+t[0]+'" class="'+(m.kh.includes(t[0])?'':'on')+'">'+t[2]+' '+t[1]+' <b>'+nf(cnt[t[0]])+'</b></button>').join('')+'</div><div class="dact"><span style="flex:1"></span><button id="dok" class="on">تم</button></div>',(s,done)=>{s.querySelector('#tg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const k=b.dataset.t,i=m.kh.indexOf(k);if(i<0)m.kh.push(k);else m.kh.splice(i,1);b.classList.toggle('on',i>=0);saveLib();smartPersist(S);if(m.lab)mapLabels(S)};s.querySelector('#dok').onclick=()=>done(true)})}
+async function fontDialog(S){const m=S.m,L=[...(m.enr&&m.enr.fonts||[]),'serif','sans-serif','cursive','monospace'],r=await choose('خط التسميات',[{t:(m.lf?'':'✓ ')+'الافتراضي',v:'-'},...L.map(f=>({t:(m.lf===f?'✓ ':'')+f,v:f}))]);if(!r)return;m.lf=r==='-'?'':r;saveLib();if(m.lf)S.vw.style.setProperty('--lbf',m.lf);else S.vw.style.removeProperty('--lbf');if(m.lab)mapLabels(S)}
+/* ---------- side dock: few main tools outside, everything else in one panel ---------- */
+const _mapEnhance=mapEnhance;mapEnhance=function(S){_mapEnhance(S);dockBuild(S);if(S.svg){smartPersist(S);setTimeout(()=>{if(MV===S)smartAuto(S)},700)}};
+function dockBuild(S){const tb=S.wrap.querySelector('.mtool');if(!tb||S.wrap.querySelector('.mdock'))return;const B=a=>tb.querySelector('[data-mt='+a+']'),vw=S.vw;
+ const dock=document.createElement('div');dock.className='mdock';const pn=document.createElement('div');pn.className='mtpanel';pn.hidden=true;pn.innerHTML='<div class="mtp-t">كل الأدوات</div><div class="mtp-g"></div>';
+ const set=(b,h,t)=>{if(b){b.innerHTML=h;if(t)b.title=t}return b};
+ ['zin','zout','fit','back','pin'].forEach(a=>{const b=B(a);if(b){if(a==='pin')set(b,'📍','إضافة نقطة');dock.appendChild(b)}});
+ const tbn=document.createElement('button');tbn.dataset.mt='tools';tbn.className='mdt';tbn.title='كل الأدوات';tbn.textContent='☰';dock.appendChild(tbn);
+ const g=pn.querySelector('.mtp-g'),add=(b,h)=>{if(b){set(b,h);g.appendChild(b)}};
+ add(B('lab'),'Aa <span>التسميات</span>');add(B('color'),'🌈 <span>تلوين حسب…</span>');add(B('list'),'☰ <span>المحتويات والطبقات</span>');add(B('style'),'🎨 <span>النمط والألوان</span>');add(B('measure'),'📏 <span>قياس ومسار</span>');add(B('play'),'▶ رحلة');
+ const X=(a,h)=>{const b=document.createElement('button');b.dataset.mt=a;b.innerHTML=h;g.appendChild(b)};
+ if(S.svg){X('smart','🔍 <span>التحليل الذكي للملف</span>');X('types','🧩 <span>طبقات التفاصيل</span>');X('font','🔤 <span>خط التسميات</span>')}
+ add(B('full'),'⛶ <span>ملء الشاشة</span>');add(B('more'),'⋯ <span>المزيد (تصدير، مقياس…)</span>');
+ tb.remove();vw.append(dock,pn);
+ pn.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTimeout(()=>{pn.hidden=true;tbn.classList.remove('on')},0)})}
+$('#lgrid').addEventListener('click',e=>{if(nav.l!=='map'||!MV)return;const S=MV,b=e.target.closest('[data-mt=tools],[data-mt=smart],[data-mt=types],[data-mt=font]');if(!b)return;const a=b.dataset.mt;
+ if(a==='tools'){const pn=S.vw.querySelector('.mtpanel');pn.hidden=!pn.hidden;b.classList.toggle('on',!pn.hidden)}else if(a==='smart')smartDialog(S);else if(a==='types')typesDialog(S);else if(a==='font')fontDialog(S)});
 
 /* ===== v8: inspiration tools ===== */
 const IDEAS=['شخصية تكتشف أن ذاكرتها تُمحى كل ليلة.','بابٌ في منزل قديم لم يفتحه أحد منذ ثلاثين سنة.','رسالة وصلت بعد عشرين عاماً من إرسالها.','مدينة تتغير خريطتها كل صباح.','صديقان يتفقان على سر ثم يخون أحدهما الآخر.','تاجر غريب يبيع الأحلام في سوق مهجور.','على بطلك أن يختار بين إنقاذ من يحب وإنقاذ مدينة كاملة.','حارس منارة يرى سفينة لا تظهر في أي سجل.','ميراث غير متوقع يقلب حياة بطلتك.','قرية يختفي أهلها واحداً تلو الآخر عند الغروب.','مخطوطة قديمة تتنبأ بأحداث المستقبل القريب.','شخصان من زمنين مختلفين يتبادلان الرسائل عبر صندوق بريد.','خصمك الحقيقي هو أقرب الناس إلى البطل.','عالم يختفي فيه اللون الأحمر تدريجياً.','طفل يسمع أفكار الحيوانات لكنه لا يسمع البشر.','مكتبة تظهر فيها كتب لم تُكتب بعد.','رحلة قطار لا تصل إلى محطتها أبداً.','سجين يحفر نفقاً فيكتشف أنه يؤدي إلى حياته القديمة.','مدينة تحت الماء تنتظر من ينقذها من النسيان.','معلّم عجوز يخبّئ أخطر أسرار الأمة.','حين تُنسى الأسماء تموت الأماكن.','موسيقي يعزف لحناً يوقظ الموتى.','قاضٍ يضطر إلى أن يحكم على نفسه.','مسافر يكتشف أن مرايا المدينة تعكس يوماً آخر.','وعد قديم يعود ليطالب بثمنه.','نهر يعرف أسماء كل من عبروه.','ساعة لا تدق إلا حين يقترب الخطر.','امرأة تحمل خريطة لا تدل إلا إلى أماكن ضاعت منها.','ملك يتنكر ليعرف رأي شعبه فيصادق متسوّلاً.','في عيد ميلاد البطل تصله هدية من شخص ميت.'];
