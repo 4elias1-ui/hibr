@@ -46,6 +46,10 @@ jobs:
           grep -n 'minSdkVersion\|targetSdkVersion' android/variables.gradle || true
           grep -n 'windowSoftInputMode' "$M" || true
 
+      - name: Add the music plugin (device library scan + background keep-alive)
+        continue-on-error: true
+        run: python3 scripts/android-music.py add
+
       - name: App icon and splash
         continue-on-error: true
         run: |
@@ -61,7 +65,13 @@ jobs:
           cp signing/debug.keystore ~/.android/debug.keystore
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          if ! ./gradlew assembleDebug --no-daemon --stacktrace; then
+            echo "::warning::The build failed with the music plugin. Retrying without it (the app still works, without the automatic device scan)."
+            cd ..
+            python3 scripts/android-music.py remove
+            cd android
+            ./gradlew assembleDebug --no-daemon --stacktrace
+          fi
           cp app/build/outputs/apk/debug/app-debug.apk ../hibr.apk
 
       - name: Verify the APK (zip integrity + signature)

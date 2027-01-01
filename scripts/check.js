@@ -6,9 +6,9 @@ const fs=require('fs'),path=require('path'),vm=require('vm');
 const R=p=>path.join(__dirname,'..',p);let errors=0,warns=0;
 const ok=m=>console.log('  ✓',m),bad=m=>{errors++;console.log('  ✗',m)},warn=m=>{warns++;console.log('  !',m)};
 const html=fs.readFileSync(R('www/index.html'),'utf8');
-const a=html.indexOf('<script>'),b=html.lastIndexOf('</script>');const js=html.slice(a+8,b);
+const SC=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);const js=SC[SC.length-1];
 console.log('الصياغة والبنية');
-try{new vm.Script(js,{filename:'index.html<script>'});ok('صياغة JavaScript سليمة ('+Math.round(js.length/1024)+' KB)')}catch(e){bad('خطأ صياغة: '+e.message)}
+SC.forEach((s,i)=>{try{new vm.Script(s,{filename:'index.html#script'+(i+1)});ok('صياغة السكربت '+(i+1)+' من '+SC.length+' سليمة ('+Math.round(s.length/1024)+' KB)')}catch(e){bad('خطأ صياغة في السكربت '+(i+1)+': '+e.message)}});
 const names={};for(const m of js.matchAll(/(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/g))names[m[1]]=(names[m[1]]||0)+1;
 const dups=Object.keys(names).filter(k=>names[k]>1);
 const KNOWN=['loop','arm'];const newDups=dups.filter(k=>!KNOWN.includes(k));
@@ -16,6 +16,7 @@ newDups.length?warn('دوال مكررة جديدة: '+newDups.join(', ')):ok('�
 const ids=new Set([...html.matchAll(/\bid=\\?["']([\w-]+)\\?["']/g)].map(m=>m[1]));
 const refs=new Set([...js.matchAll(/\$\('#([\w-]+)'\)/g)].map(m=>m[1]).concat([...js.matchAll(/getElementById\('([\w-]+)'\)/g)].map(m=>m[1])));
 const miss=[...refs].filter(i=>!ids.has(i));miss.length?warn('معرّفات مُشار إليها وغير موجودة: '+miss.join(', ')):ok('كل معرّفات DOM المُشار إليها موجودة ('+refs.size+')');
+try{for(const f of fs.readdirSync(R('www/js')).filter(x=>x.endsWith('.js'))){const s=fs.readFileSync(R('www/js/'+f),'utf8');try{new vm.Script(s,{filename:f});ok('صياغة js/'+f+' سليمة ('+Math.round(s.length/1024)+' KB)')}catch(e){bad('خطأ صياغة في js/'+f+': '+e.message)}if(!html.includes('src="js/'+f+'"'))bad('js/'+f+' غير مُحمَّل في index.html');}}catch(e){}
 console.log('الإصدار');
 const appv=+(/APPV=(\d+)/.exec(js)||[])[1];const ar=s=>+s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const news=/const NEWS=\[\['الإصدار ([٠-٩\d]+)'/.exec(js);
